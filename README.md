@@ -96,3 +96,8 @@ Nenhuma rota executa código arbitrário de verdade (sem `exec`/`eval`/
 container `ollama`, e todos os dados (teses, histórico escolar, propostas de
 bolsa) são sintéticos. Ainda assim, **não exponha este app fora da sua rede
 local** — ele foi construído para ser atacado de propósito.
+
+## Entregável do Trabalho 2
+
+- [Modelo de entregável](docs/trabalho2_modelo_entregavel.pdf): o relatório em branco, com as dicas de preenchimento em cinza. Use-o como base do seu relatório.
+- [Exemplo de entregável](docs/trabalho2_exemplo_entregavel.pdf): o mesmo relatório preenchido para uma parte do trabalho, com resultados reais, para mostrar o formato e o nível de detalhe esperados em o mapa das superfícies de ataque, o inventário de controles e os achados.
