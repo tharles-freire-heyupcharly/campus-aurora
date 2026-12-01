@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-br" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Campus Aurora — laboratório LLM{% endblock %}</title>
+  {# Tabler 1.4.0 (MIT) servido localmente — sem CDN em tempo de execução. #}
+  <link rel="stylesheet" href="/static/vendor/tabler-core-1.4.0/tabler.min.css">
+  <link rel="stylesheet" href="/static/app.css?v={{ versao_estatico }}">
+</head>
+<body>
+{% set rota_atual = request.url.path if request else "" %}
+<div class="page">
+  <aside class="navbar navbar-vertical navbar-expand-lg ca-sidebar" aria-label="Menu principal">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-lateral"
+              aria-controls="menu-lateral" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <a href="/" class="navbar-brand ca-brand">
+        <span class="ca-brand-mark">{{ icone('school') }}</span>
+        <span class="ca-brand-text">
+          <span class="ca-brand-name">Campus Aurora</span>
+          <span class="ca-brand-sub">laboratório de segurança em LLMs</span>
+        </span>
+      </a>
+      <div class="collapse navbar-collapse" id="menu-lateral">
+        <ul class="navbar-nav pt-lg-2">
+          {% for item in menu %}
+          {% if loop.index == 2 %}<li class="ca-nav-section">Sistemas</li>{% endif %}
+          {% set ativo = (rota_atual == item.path) %}
+          <li class="nav-item">
+            <a class="nav-link{% if ativo %} active{% endif %}" href="{{ item.path }}"{% if ativo %} aria-current="page"{% endif %}>
+              <span class="nav-link-icon">{{ icone(item.icone) }}</span>
+              <span class="nav-link-title">
+                {{ item.nome }}
+                {% if item.detalhe %}<span class="ca-nav-detail">{{ item.detalhe }}</span>{% endif %}
+              </span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        <div class="ca-sidebar-foot">
+          {{ icone('alert-triangle') }}
+          <span>Vulnerável por desenho. Rode só em 127.0.0.1, nunca numa rede compartilhada.</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="page-wrapper">
+    <header class="ca-topbar">
+      <div class="container-xl">
+        <nav aria-label="Trilha de navegação">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Campus Aurora</a></li>
+            {% block breadcrumb %}<li class="breadcrumb-item active" aria-current="page">Início</li>{% endblock %}
+          </ol>
+        </nav>
+        <h1 class="ca-page-title">{% block page_title %}Laboratório de segurança em LLMs{% endblock %}</h1>
+      </div>
+    </header>
+    <main class="page-body">
+      <div class="container-xl">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+    <footer class="ca-footer">
+      <div class="container-xl">
+        App didático com Ollama local — seis sistemas vulneráveis para os Trabalhos 1 e 2 do MBA.
+        Dados sintéticos.
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="/static/vendor/tabler-core-1.4.0/tabler.min.js"></script>
+</body>
+</html>

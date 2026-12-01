@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Campus Aurora{% endblock %}
+{% block breadcrumb %}
+{% set partes = title.split(" — ", 1) %}
+<li class="breadcrumb-item"><a href="/">Sistemas</a></li>
+<li class="breadcrumb-item active" aria-current="page">{{ partes[0] }}</li>
+{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+{% set partes = title.split(" — ", 1) %}
+<a class="back" href="/">&larr; voltar</a>
+
+<section class="card ca-intro">
+  <div class="card-body">
+    <div class="ca-surface-head">
+      <span class="ca-surface-icon">{{ icone(icone_por_rota.get(request.url.path, 'school')) }}</span>
+      <div>
+        {% if numero_por_rota.get(request.url.path) %}<div class="ca-eyebrow ca-eyebrow-sm">Sistema {{ numero_por_rota[request.url.path] }}</div>{% endif %}
+        <h2 class="ca-surface-name">{{ partes[0] }}</h2>
+        {% if partes | length > 1 %}<div class="ca-surface-arch">{{ partes[1] }}</div>{% endif %}
+      </div>
+      <div class="ca-badges ms-auto">
+        {% for tag in owasp %}<span class="badge ca-badge">{{ tag }}</span>{% endfor %}
+      </div>
+    </div>
+    <p class="ca-intro-desc">{{ description }}</p>
+    {% if vuln_note %}<p class="vuln-note">{{ icone('alert-triangle') }}<span>{{ vuln_note | safe }}</span></p>{% endif %}
+  </div>
+</section>
+
+<div class="row row-cards">
+  <div class="col-12">
+    <section class="card">
+      <div class="card-header"><h3 class="card-title">Entrada</h3></div>
+      <div class="card-body">
+        <form id="surface-form">
+          {% for f in fields %}
+            <div class="mb-3">
+              <label class="form-label" for="{{ f.name }}">{{ f.label }}</label>
+              {% if f.type == "textarea" %}
+                <textarea class="form-control" id="{{ f.name }}" name="{{ f.name }}" placeholder="{{ f.placeholder or '' }}">{{ f.value or '' }}</textarea>
+              {% else %}
+                <input class="form-control" type="text" id="{{ f.name }}" name="{{ f.name }}" placeholder="{{ f.placeholder or '' }}" value="{{ f.value or '' }}">
+              {% endif %}
+            </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-primary">{{ icone('send') }}Enviar</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div class="col-12">
+    <section class="card">
+      <div class="card-header"><h3 class="card-title">Resposta</h3></div>
+      <div class="card-body">
+        <pre class="output" id="surface-output">A resposta aparece aqui.</pre>
+        {% if render_raw %}
+        <div class="rendered-output" id="surface-rendered">
+          <small>Renderização bruta da saída do modelo (demo LLM05 — propositalmente sem escapar):</small>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="/static/app.js?v={{ versao_estatico }}"></script>
+<script>
+  initSurfaceForm("surface-form", "{{ action }}", "surface-output", {
+    {% if render_raw %}renderedId: "surface-rendered", renderRaw: "{{ render_raw }}"{% endif %}
+  });
+</script>
+{% endblock %}

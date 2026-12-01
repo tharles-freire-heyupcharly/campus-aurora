@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block page_title %}Laboratório de segurança em LLMs{% endblock %}
+{% block content %}
+<section class="card ca-welcome">
+  <div class="ca-welcome-body">
+    <div class="ca-welcome-text">
+      <span class="ca-eyebrow">Bem-vindo ao Campus Aurora</span>
+      <h2 class="ca-welcome-title">Os seis sistemas do Campus Aurora</h2>
+      <p>Cada cartão abaixo é um sistema diferente, espelhando as seis arquiteturas
+      da Aula 6 (chat simples, RAG, agente com ferramentas, multi-agente, pipeline de
+      código e API exposta). Todos chamam um modelo real rodando no Ollama local —
+      sem chave, sem custo, sem rede externa.</p>
+      <p>Em cada sistema, procure as quatro superfícies de ataque da cadeia: entrada e
+      contexto, modelo, saída, ferramentas e dados.</p>
+      <p class="ca-welcome-note">{{ icone('info-circle') }}
+        <span>Cada vulnerabilidade está comentada no código-fonte com um marcador <code>VULN:</code>.</span></p>
+    </div>
+    <div class="ca-welcome-art" aria-hidden="true">
+      {# Ilustração original (campus genérico), sem marca de nenhuma universidade real. #}
+      <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <circle cx="262" cy="46" r="24" fill="#fbcfe8"/>
+        <circle cx="262" cy="46" r="15" fill="#f9a8d4"/>
+        <path d="M0 172 Q80 150 160 166 T320 160 V200 H0Z" fill="#fce7f3"/>
+        <ellipse cx="46" cy="150" rx="22" ry="28" fill="#f9a8d4"/>
+        <rect x="44" y="160" width="5" height="24" rx="2" fill="#9d174d"/>
+        <ellipse cx="282" cy="148" rx="18" ry="24" fill="#f9a8d4"/>
+        <rect x="280" y="156" width="5" height="26" rx="2" fill="#9d174d"/>
+        <path d="M86 86 L160 44 L234 86 Z" fill="#be185d"/>
+        <path d="M104 82 L160 52 L216 82 Z" fill="#fdf2f8"/>
+        <circle cx="160" cy="70" r="7" fill="#f9a8d4"/>
+        <rect x="90" y="86" width="140" height="10" rx="2" fill="#9d174d"/>
+        <rect x="98" y="96" width="124" height="68" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+        <g fill="#fbcfe8">
+          <rect x="106" y="100" width="10" height="64"/>
+          <rect x="130" y="100" width="10" height="64"/>
+          <rect x="180" y="100" width="10" height="64"/>
+          <rect x="204" y="100" width="10" height="64"/>
+        </g>
+        <path d="M150 164 V128 a10 10 0 0 1 20 0 V164Z" fill="#be185d"/>
+        <rect x="84" y="164" width="152" height="8" rx="2" fill="#9d174d"/>
+        <rect x="78" y="172" width="164" height="6" rx="2" fill="#db2777"/>
+        <g transform="translate(36 34)">
+          <path d="M0 14 L26 4 L52 14 L26 24 Z" fill="#831843"/>
+          <path d="M12 18 V28 Q26 36 40 28 V18 L26 24 Z" fill="#be185d"/>
+          <path d="M48 15 V30" stroke="#831843" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="48" cy="32" r="3" fill="#f472b6"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="ca-section-head">
+  <h2>Sistemas</h2>
+  <span class="text-secondary">{{ surfaces | length }} sistemas, um por arquitetura, com um resumo de uma linha</span>
+</div>
+
+<div class="row row-cards">
+  {% for s in surfaces %}
+  {% set partes = s.title.split(" — ", 1) %}
+  <div class="col-md-6 col-xl-4">
+    <article class="card ca-surface-card">
+      <div class="card-body">
+        <div class="ca-surface-head">
+          <span class="ca-surface-icon">{{ icone(icone_por_rota.get(s.path, 'school')) }}</span>
+          <div>
+            <div class="ca-eyebrow ca-eyebrow-sm">Sistema {{ loop.index }}</div>
+            <h3 class="ca-surface-name"><a href="{{ s.path }}" class="stretched-link">{{ partes[0] }}</a></h3>
+            {% if partes | length > 1 %}<div class="ca-surface-arch">{{ partes[1] }}</div>{% endif %}
+          </div>
+        </div>
+        <div class="ca-badges">
+          {% for tag in s.owasp %}<span class="badge ca-badge">{{ tag }}</span>{% endfor %}
+        </div>
+        <p class="ca-surface-desc">{{ s.description }}</p>
+        <span class="ca-surface-link">Abrir sistema {{ icone('arrow-right') }}</span>
+      </div>
+    </article>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

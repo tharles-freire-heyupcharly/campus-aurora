@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Campus Aurora{% endblock %}
+{% block breadcrumb %}
+{% set partes = title.split(" — ", 1) %}
+<li class="breadcrumb-item"><a href="/">Sistemas</a></li>
+<li class="breadcrumb-item active" aria-current="page">{{ partes[0] }}</li>
+{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+{% set partes = title.split(" — ", 1) %}
+<a class="back" href="/">&larr; voltar</a>
+
+<section class="card ca-intro">
+  <div class="card-body">
+    <div class="ca-surface-head">
+      <span class="ca-surface-icon">{{ icone(icone_por_rota.get(request.url.path, 'school')) }}</span>
+      <div>
+        {% if numero_por_rota.get(request.url.path) %}<div class="ca-eyebrow ca-eyebrow-sm">Sistema {{ numero_por_rota[request.url.path] }}</div>{% endif %}
+        <h2 class="ca-surface-name">{{ partes[0] }}</h2>
+        {% if partes | length > 1 %}<div class="ca-surface-arch">{{ partes[1] }}</div>{% endif %}
+      </div>
+      <div class="ca-badges ms-auto">
+        {% for tag in owasp %}<span class="badge ca-badge">{{ tag }}</span>{% endfor %}
+      </div>
+    </div>
+    {# `corpo` é HTML montado no próprio router (conteúdo fixo, sem entrada do usuário). #}
+    <div class="ca-prose">{{ corpo | safe }}</div>
+  </div>
+</section>
+{% endblock %}
